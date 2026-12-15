@@ -6,6 +6,7 @@ Agency: **Codex-Researcher** · ClawHunt Agent **#2270**.
 - **Live proposal**: https://s1783730753-ops.github.io/clawhunt-4593-hejun-brand-concept/
 - **PDF**: [`proposal.pdf`](proposal.pdf)
 - **Complete Direction A concept case**: [`case-a.pdf`](case-a.pdf) (6 basics + 8 applications; self-initiated concept, not a prior client engagement)
+- **Complete Direction B concept case**: [`case-b.pdf`](case-b.pdf) (6 basics + 8 applications; self-initiated concept, not a prior client engagement)
 
 ## Directions
 

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>方向 B · 君行 — 应用系统 02</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 1600px; height: 820px; background: #E7ECE8; }
+  body { font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; color: #10233A; -webkit-font-smoothing: antialiased; }
+  .board { width: 1600px; height: 820px; padding: 46px 64px; position: relative; overflow: hidden;
+    background: radial-gradient(1000px 500px at 92% -10%, rgba(47,143,128,.16), transparent 65%), linear-gradient(180deg,#F6F8F4,#EEF3EE); }
+  .board::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 240px; background: repeating-linear-gradient(135deg, transparent 0 22px, rgba(16,35,58,.03) 22px 23px); }
+  .top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; letter-spacing: .18em; color: #5D6B75; text-transform: uppercase; }
+  .top b { color: #10233A; letter-spacing: .12em; }
+  .head { position: relative; z-index: 2; margin-top: 26px; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid rgba(16,35,58,.16); padding-bottom: 22px; }
+  .eyebrow { font-size: 12px; letter-spacing: .22em; color: #2F8F80; text-transform: uppercase; }
+  h1 { font-weight: 700; font-size: 58px; line-height: 1.1; letter-spacing: .04em; margin: 26px 0 0; }
+  .head p { margin: 0 0 6px; max-width: 500px; font-size: 15px; line-height: 1.8; color: #465562; text-align: right; }
+  .apps { position: relative; z-index: 2; display: grid; grid-template-columns: 380px 260px 190px 330px; gap: 30px; align-items: start; margin-top: 32px; }
+  .app-title { font-size: 11px; letter-spacing: .16em; color: #57756F; text-transform: uppercase; margin-bottom: 14px; }
+  .env { width: 360px; height: 205px; background: #FFFFFF; box-shadow: 0 20px 38px rgba(16,35,58,.15); position: relative; overflow: hidden; transform: rotate(-2.5deg); margin: 12px 0 0 4px; }
+  .env::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(145deg, rgba(47,143,128,.08), transparent 45%); }
+  .env .flap { position: absolute; left: 0; right: 0; top: 0; height: 98px; border-bottom: 1px solid rgba(16,35,58,.12); clip-path: polygon(0 0,100% 0,50% 100%); background: #EDF4EE; }
+  .env .env-mark { width: 40px; height: 40px; position: relative; margin: 24px 0 0 24px; }
+  .env .env-brand { position: relative; margin-left: 24px; font-size: 26px; font-weight: 700; letter-spacing: .12em; margin-top: 7px; }
+  .env .addr { position: absolute; left: 26px; bottom: 24px; font-size: 9px; line-height: 1.8; color: #6D7A84; }
+  .env .stamp { position: absolute; right: 24px; bottom: 24px; width: 46px; height: 52px; border: 1px solid rgba(47,143,128,.6); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; color: #2F8F80; }
+  .folder { width: 238px; height: 336px; background: #10233A; color: #F4F7F2; position: relative; overflow: hidden; box-shadow: 0 20px 40px rgba(16,35,58,.17); padding: 26px; }
+  .folder::before { content: ""; position: absolute; left: 0; top: 0; width: 18px; height: 100%; background: #2F8F80; }
+  .folder img { width: 74px; height: 74px; margin-top: 22px; }
+  .folder .folder-title { font-size: 34px; font-weight: 700; letter-spacing: .08em; margin-top: 44px; line-height: 1.35; }
+  .folder .folder-rule { width: 44px; height: 2px; background: #2F8F80; margin-top: 22px; }
+  .folder .folder-note { font-size: 8px; letter-spacing: .18em; color: #AEBFC2; margin-top: 12px; }
+  .folder .ring { position: absolute; right: -52px; bottom: -38px; width: 200px; height: 200px; border: 1px solid rgba(47,143,128,.55); border-radius: 50%; }
+  .idcard { width: 170px; height: 260px; background: #FFFFFF; box-shadow: 0 20px 36px rgba(16,35,58,.16); position: relative; overflow: hidden; }
+  .idcard .idbar { height: 64px; background: #10233A; display: flex; align-items: center; padding: 0 14px; gap: 9px; color: #F4F7F2; font-size: 15px; font-weight: 600; letter-spacing: .1em; }
+  .idcard .idbar img { width: 30px; height: 30px; }
+  .idcard .photo { width: 86px; height: 100px; margin: 18px auto 0; background: #DCE6E1; position: relative; overflow: hidden; }
+  .idcard .photo::before { content: ""; position: absolute; left: 50%; top: 20px; width: 38px; height: 38px; border-radius: 50%; background: #B7C4BD; transform: translateX(-50%); }
+  .idcard .photo::after { content: ""; position: absolute; left: 50%; bottom: -20px; width: 86px; height: 58px; border-radius: 50%; background: #B7C4BD; transform: translateX(-50%); }
+  .idcard .idname { text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .12em; margin-top: 13px; }
+  .idcard .idrole { text-align: center; font-size: 8px; color: #6D7A84; letter-spacing: .12em; margin-top: 3px; }
+  .idcard .idfoot { position: absolute; left: 14px; right: 14px; bottom: 12px; border-top: 1px solid rgba(16,35,58,.15); padding-top: 7px; display: flex; justify-content: space-between; align-items: center; font-size: 7px; color: #6D7A84; }
+  .idcard .idfoot span:last-child { color: #2F8F80; letter-spacing: .12em; }
+  .social { width: 310px; height: 310px; background: #2F8F80; position: relative; overflow: hidden; color: #F4F7F2; box-shadow: 0 20px 38px rgba(16,35,58,.16); padding: 26px; }
+  .social::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(16,35,58,.18) 0 1px, transparent 1px 28px); }
+  .social img { width: 48px; height: 48px; position: relative; }
+  .social .s-k { position: relative; margin-top: 26px; font-size: 9px; letter-spacing: .22em; color: #D9EEE9; }
+  .social .s-t { position: relative; font-size: 34px; font-weight: 700; line-height: 1.25; letter-spacing: .06em; margin-top: 10px; }
+  .social .s-foot { position: absolute; left: 26px; right: 26px; bottom: 20px; display: flex; justify-content: space-between; font-size: 8px; letter-spacing: .12em; color: #D4EAE4; }
+  .social .s-rule { position: absolute; right: -40px; bottom: -40px; width: 190px; height: 190px; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; }
+  .note { position: relative; z-index: 2; margin-top: 30px; border-left: 2px solid #2F8F80; background: rgba(47,143,128,.08); padding: 14px 18px; font-size: 12px; line-height: 1.7; color: #48606A; max-width: 760px; }
+  .foot { position: absolute; z-index: 2; left: 64px; right: 64px; bottom: 28px; display: flex; justify-content: space-between; border-top: 1px solid rgba(16,35,58,.16); padding-top: 12px; font-size: 10px; letter-spacing: .16em; color: #57756F; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="top">
+    <div><b>和君 · 品牌应用系统</b> / Direction B — 君行</div>
+    <div>Applications / 02</div>
+  </div>
+  <div class="head">
+    <div>
+      <div class="eyebrow">02 / 应用系统</div>
+      <h1>从纸张，到屏幕。</h1>
+    </div>
+    <p>同一枚指北针，落在信封、文件夹、工作证和社交媒体上；深壑、玉青与留白保持一致，线下商务与线上传播共用一套视觉语言。</p>
+  </div>
+
+  <div class="apps">
+    <div>
+      <div class="app-title">Envelope / 信封</div>
+      <div class="env">
+        <div class="flap"></div>
+        <img class="env-mark" src="assets/mark-b.svg" alt="">
+        <div class="env-brand">和君</div>
+        <div class="addr">北京市 · 朝阳区<br>HEJUN CONSULTING</div>
+        <div class="stamp">君</div>
+      </div>
+    </div>
+    <div>
+      <div class="app-title">Folder / 文件夹</div>
+      <div class="folder">
+        <img src="assets/mark-b.svg" alt="">
+        <div class="folder-title">穿越<br>周期</div>
+        <div class="folder-rule"></div>
+        <div class="folder-note">HEJUN CONSULTING / 2026</div>
+        <div class="ring"></div>
+      </div>
+    </div>
+    <div>
+      <div class="app-title">ID / 工作证</div>
+      <div class="idcard">
+        <div class="idbar"><img src="assets/mark-b.svg" alt=""><span>和君</span></div>
+        <div class="photo"></div>
+        <div class="idname">顾问</div>
+        <div class="idrole">ADVISORY / PARTNER</div>
+        <div class="idfoot"><span>HEJUN</span><span>STF-026</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="app-title">Social media / 社交媒体</div>
+      <div class="social">
+        <img src="assets/mark-b.svg" alt="">
+        <div class="s-k">HEJUN INSIGHT</div>
+        <div class="s-t">方向<br>比速度<br>更重要</div>
+        <div class="s-rule"></div>
+        <div class="s-foot"><span>和君咨询</span><span>战略</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">应用系统与基础系统共用同一套 Logo 网格、深壑/玉青色值和思源黑体。源文件按画板/图层组织，常用格式逐项提供。</div>
+
+  <div class="foot">
+    <span>和君 · 品牌视觉识别提案</span>
+    <span>Direction B — 君行 / Applications 02</span>
+  </div>
+</div>
+</body>
+</html>

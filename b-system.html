@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>方向 B · 君行 — 基础系统</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 1600px; height: 1100px; background: #E7ECE8; }
+  body { font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; color: #10233A; -webkit-font-smoothing: antialiased; }
+  .board { width: 1600px; height: 1100px; padding: 46px 64px; position: relative; overflow: hidden;
+    background: radial-gradient(1100px 620px at 90% -10%, rgba(47,143,128,.16), transparent 65%), linear-gradient(180deg,#F6F8F4,#EEF3EE); }
+  .board::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 320px; background: repeating-linear-gradient(135deg, transparent 0 22px, rgba(16,35,58,.032) 22px 23px); }
+  .top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; letter-spacing: .18em; color: #5D6B75; text-transform: uppercase; }
+  .top b { color: #10233A; letter-spacing: .12em; }
+  .head { position: relative; z-index: 2; margin-top: 26px; display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid rgba(16,35,58,.16); padding-bottom: 22px; }
+  .eyebrow { font-size: 12px; letter-spacing: .22em; color: #2F8F80; text-transform: uppercase; }
+  h1 { font-weight: 700; font-size: 58px; line-height: 1.1; letter-spacing: .04em; margin: 26px 0 0; }
+  .head p { margin: 0 0 6px; max-width: 520px; font-size: 15px; line-height: 1.8; color: #465562; text-align: right; }
+  .label { font-size: 11px; letter-spacing: .18em; color: #57756F; text-transform: uppercase; margin-bottom: 12px; }
+  .row1 { position: relative; z-index: 2; display: grid; grid-template-columns: 1.25fr .75fr; gap: 36px; margin-top: 26px; }
+  .logo-set { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .lockup { height: 160px; border-radius: 6px; padding: 22px 26px; display: flex; align-items: center; gap: 16px; position: relative; overflow: hidden; }
+  .lockup.light { background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(16,35,58,.09); }
+  .lockup.dark { background: #10233A; color: #F4F7F2; }
+  .lockup.stack { flex-direction: column; justify-content: center; gap: 10px; align-items: flex-start; }
+  .lockup .mark { width: 70px; height: 70px; flex: 0 0 auto; }
+  .lockup .mark.big { width: 86px; height: 86px; }
+  .lockup .word { font-size: 44px; font-weight: 700; letter-spacing: .1em; line-height: 1; }
+  .lockup .stackword { font-size: 34px; font-weight: 700; letter-spacing: .16em; line-height: 1; }
+  .lockup .latin { font-size: 9px; letter-spacing: .34em; margin-top: 6px; }
+  .lockup .tag { font-size: 8px; letter-spacing: .12em; color: #AEBFC2; }
+  .clear { background: #FFFFFF; border-radius: 6px; padding: 22px; position: relative; box-shadow: inset 0 0 0 1px rgba(16,35,58,.09); }
+  .clear-box { position: relative; width: 100%; height: 250px; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(0deg, transparent 0 24px, rgba(16,35,58,.035) 24px 25px), repeating-linear-gradient(90deg, transparent 0 24px, rgba(16,35,58,.035) 24px 25px); }
+  .clear-box img { width: 128px; height: 128px; position: relative; z-index: 2; }
+  .clear-box .frame { position: absolute; left: 50%; top: 50%; width: 190px; height: 190px; transform: translate(-50%,-50%); border: 1px dashed rgba(47,143,128,.85); }
+  .clear-box .x { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #2F8F80; letter-spacing: .1em; }
+  .clear-note { margin-top: 10px; font-size: 12px; color: #4F606C; line-height: 1.7; }
+  .row2 { position: relative; z-index: 2; display: grid; grid-template-columns: 1.25fr .75fr; gap: 36px; margin-top: 26px; }
+  .patterns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .tile { height: 260px; border-radius: 6px; overflow: hidden; position: relative; background: #10233A; box-shadow: inset 0 0 0 1px rgba(16,35,58,.09); }
+  .tile.p1 { background-color: #10233A; background-image: repeating-linear-gradient(135deg, rgba(47,143,128,.7) 0 1px, transparent 1px 24px), repeating-linear-gradient(45deg, rgba(180,137,75,.45) 0 1px, transparent 1px 24px); }
+  .tile.p2 { background-color: #FFFFFF; background-image: radial-gradient(circle at 1px 1px, rgba(16,35,58,.22) 1px, transparent 0); background-size: 16px 16px; }
+  .tile.p3 { background-color: #10233A; display: flex; align-items: center; justify-content: center; }
+  .tile.p3 img { width: 94px; height: 94px; opacity: .95; }
+  .tile .tile-cap { position: absolute; left: 14px; bottom: 12px; font-size: 9px; letter-spacing: .12em; color: #F4F7F2; }
+  .tile.p2 .tile-cap { color: #596775; }
+  .extension { height: 260px; background: #FFFFFF; border-radius: 6px; overflow: hidden; position: relative; box-shadow: inset 0 0 0 1px rgba(16,35,58,.09); }
+  .extension .poster { position: absolute; inset: 0; padding: 22px; color: #F4F7F2; background: #2F8F80; }
+  .extension .poster img { width: 50px; height: 50px; }
+  .extension .poster .k { margin-top: 16px; font-size: 9px; letter-spacing: .22em; color: #D9EEE9; }
+  .extension .poster .t { font-size: 30px; font-weight: 700; line-height: 1.3; margin-top: 8px; letter-spacing: .05em; }
+  .extension .poster .c { position: absolute; right: -30px; bottom: -50px; width: 180px; height: 180px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; }
+  .extension .poster .s { position: absolute; right: 22px; bottom: 22px; width: 26px; height: 26px; background: #10233A; }
+  .extension .caption { display: none; }
+  .foot { position: absolute; z-index: 2; left: 64px; right: 64px; bottom: 28px; display: flex; justify-content: space-between; border-top: 1px solid rgba(16,35,58,.16); padding-top: 12px; font-size: 10px; letter-spacing: .16em; color: #57756F; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="top">
+    <div><b>和君 · 品牌基础系统</b> / Direction B — 君行</div>
+    <div>Brand System / 2026</div>
+  </div>
+  <div class="head">
+    <div>
+      <div class="eyebrow">01 / 基础系统</div>
+      <h1>先立规则，再做延展。</h1>
+    </div>
+    <p>指北针是识别单位，深壑与玉青是语气，思源黑体是层级。所有应用从同一套网格与留白出发，保证 14 项交付物之间的秩序。</p>
+  </div>
+
+  <div class="row1">
+    <div>
+      <div class="label">Logo combinations / 组合</div>
+      <div class="logo-set">
+        <div class="lockup light">
+          <img class="mark" src="assets/mark-b.svg" alt="">
+          <div><div class="word">和君</div><div class="latin">HEJUN CONSULTING</div></div>
+        </div>
+        <div class="lockup dark">
+          <img class="mark" src="assets/mark-b.svg" alt="">
+          <div><div class="word">和君</div><div class="latin">HEJUN CONSULTING</div></div>
+        </div>
+        <div class="lockup light stack">
+          <img class="mark big" src="assets/mark-b.svg" alt="">
+          <div><div class="stackword">和君</div><div class="latin">HEJUN</div></div>
+        </div>
+        <div class="lockup dark" style="justify-content:center">
+          <img class="mark big" src="assets/mark-b.svg" alt="">
+          <div><div class="tag">ICON / 指北针图标</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">Clear space / 安全区</div>
+      <div class="clear">
+        <div class="clear-box">
+          <span class="x">x = 徽记高度的 1/4</span>
+          <div class="frame"></div>
+          <img src="assets/mark-b.svg" alt="">
+        </div>
+        <div class="clear-note">标识四周保留至少 x 的净空；不得拉伸、变色、添加阴影或叠加忙乱背景。最小使用尺寸：图标 ≥ 12mm / 32px，横向组合 ≥ 34mm / 96px。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div>
+      <div class="label">Auxiliary graphics / 辅助图形</div>
+      <div class="patterns">
+        <div class="tile p1"><div class="tile-cap">DIRECTION GRID</div></div>
+        <div class="tile p2"><div class="tile-cap">DOT FIELD</div></div>
+        <div class="tile p3"><img src="assets/mark-b.svg" alt=""><div class="tile-cap">COMPASS</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="label">Visual extension / 视觉延展</div>
+      <div class="extension">
+        <div class="poster">
+          <img src="assets/mark-b.svg" alt="">
+          <div class="k">HEJUN INSIGHT</div>
+          <div class="t">方向<br>比速度<br>更重要</div>
+          <div class="c"></div>
+          <div class="s"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>和君 · 品牌视觉识别提案</span>
+    <span>Direction B — 君行 / Brand System</span>
+  </div>
+</div>
+</body>
+</html>
