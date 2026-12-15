@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="和君 方向 B 君行 logo mark">
+  <circle cx="100" cy="100" r="96" fill="#10233A"/>
+  <circle cx="100" cy="100" r="83" fill="none" stroke="#B4894B" stroke-opacity="0.55" stroke-width="2"/>
+  <path d="M100 27 L143 100 L100 173 L57 100 Z" fill="none" stroke="#F4F1E9" stroke-width="4"/>
+  <path d="M100 27 L143 100 H100 Z" fill="#B4894B"/>
+  <path d="M100 173 L57 100 H100 Z" fill="#2F8F80"/>
+  <circle cx="100" cy="100" r="6" fill="#F4F1E9"/>
+</svg>
